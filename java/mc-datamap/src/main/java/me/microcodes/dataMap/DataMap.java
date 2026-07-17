@@ -53,7 +53,7 @@ public class DataMap<K, V> extends HashMap<K, V>{
 	
 	public DataMap(Class autoCreatorClass) throws SecurityException{
 		try {
-			autoCreatorConstructor = autoCreatorClass.getConstructor((Class)null);
+			autoCreatorConstructor = autoCreatorClass.getConstructor(null);
 		} catch (NoSuchMethodException e) {
 			throw new IllegalArgumentException("Class " + autoCreatorClass 
 					+ " doesn't have a constructor with no parameters.");
@@ -462,7 +462,7 @@ public class DataMap<K, V> extends HashMap<K, V>{
 		
 	/**
 	 * Puts into the current map all the key, values
-	 * sent. Analog to the Map.of method.
+	 * sent. 
 	 * @param keyValPairs An even number of elements
 	 * arranged as key1, val1, key2, val2...
 	 * @return
@@ -471,6 +471,19 @@ public class DataMap<K, V> extends HashMap<K, V>{
 		for (int i = 0; i < keyValPairs.length / 2; i++) {
 			this.put((K)keyValPairs[i * 2], (V)keyValPairs[i * 2 + 1]);
 		}
+	}
+	
+	/**
+	 * Creates an instance of DataMap containing all the
+	 * key, values sent. Analog to the Map.of method.
+	 * @param keyValPairs An even number of elements
+	 * arranged as key1, val1, key2, val2...
+	 * @return
+	 */
+	public static DataMap mapThese(Object...keyValPairs) {
+		DataMap map = new DataMap<>();
+		map.putThese(keyValPairs);
+		return map;
 	}
 	
 	/**
