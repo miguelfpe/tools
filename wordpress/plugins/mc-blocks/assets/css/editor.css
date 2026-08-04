@@ -1,0 +1,21 @@
+.wp-block-mc-blocks-mobile-only,
+.wp-block-mc-blocks-desktop-only,
+.wp-block-mc-blocks-post-excerpt {
+	border: 1px dashed #8c8f94;
+	min-height: 48px;
+	padding: 12px;
+}
+
+.mc-blocks-editor-label {
+	color: #50575e;
+	font-size: 12px;
+	font-weight: 600;
+	margin-bottom: 8px;
+	text-transform: uppercase;
+}
+
+.mc-blocks-absolute-container.is-empty {
+	border: 1px dashed #8c8f94;
+	min-height: 20px;
+	min-width: 100px;
+}

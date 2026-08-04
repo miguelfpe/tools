@@ -1,0 +1,24 @@
+.module-panel {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	box-sizing: border-box;
+	margin: 24px auto 0;
+	max-width: 500px;
+	padding: 16px;
+}
+
+.module-panel h2 {
+	margin-top: 0;
+}
+
+.module-panel label {
+	display: block;
+	font-weight: 600;
+	margin: 16px 0 6px;
+}
+
+.module-panel input[type="text"],
+.module-panel select {
+	max-width: none;
+	width: 100%;
+}
