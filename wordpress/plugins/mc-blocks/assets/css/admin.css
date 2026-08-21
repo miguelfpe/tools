@@ -11,6 +11,13 @@
 	margin-top: 0;
 }
 
+.module-description {
+	color: #646970;
+	font-size: 12px;
+	line-height: 1.5;
+	margin: 0 0 16px;
+}
+
 .module-panel label {
 	display: block;
 	font-weight: 600;
@@ -21,4 +28,17 @@
 .module-panel select {
 	max-width: none;
 	width: 100%;
+}
+
+.plugin-info {
+	color: #646970;
+	font-size: 11px;
+	line-height: 1.5;
+	margin: 28px auto 0;
+	max-width: 640px;
+	text-align: center;
+}
+
+.plugin-info p {
+	margin: 6px 0;
 }

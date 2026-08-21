@@ -1,6 +1,23 @@
 ( function () {
 	let overlay = null;
 
+	let isOverlayVisible = function () {
+		return overlay && overlay.classList.contains( 'is-visible' ) && ! overlay.classList.contains( 'is-hidden' );
+	};
+
+	let blockPageScroll = function ( event ) {
+		if ( ! isOverlayVisible() ) {
+			return;
+		}
+
+		event.preventDefault();
+		event.stopPropagation();
+
+		if ( event.stopImmediatePropagation ) {
+			event.stopImmediatePropagation();
+		}
+	};
+
 	let hideInitialOverlay = function () {
 		overlay = document.querySelector( '.mc-blocks-page-transition-overlay' );
 
@@ -17,6 +34,18 @@
 				}
 			}, 500 );
 		} );
+	};
+
+	let resetRestoredOverlay = function () {
+		overlay = document.querySelector( '.mc-blocks-page-transition-overlay' );
+
+		if ( ! overlay ) {
+			return;
+		}
+
+		overlay.classList.remove( 'is-visible' );
+		overlay.classList.remove( 'is-page-enter' );
+		overlay.classList.add( 'is-hidden' );
 	};
 
 	let showTransitionOverlay = function () {
@@ -51,6 +80,8 @@
 		hideInitialOverlay();
 	}
 
-	window.addEventListener( 'pageshow', hideInitialOverlay );
+	window.addEventListener( 'pageshow', resetRestoredOverlay );
 	window.addEventListener( 'beforeunload', showTransitionOverlay );
+	document.addEventListener( 'wheel', blockPageScroll, { capture: true, passive: false } );
+	document.addEventListener( 'touchmove', blockPageScroll, { capture: true, passive: false } );
 } )();

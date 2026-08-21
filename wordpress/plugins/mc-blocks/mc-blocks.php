@@ -3,7 +3,7 @@
  * Plugin Name: MicroCodesMe Blocks
  * Plugin URI: https://microcodes.me/
  * Description: This is an ad-hoc plugin developed for projects in charge of MicroCodes.me. It is not published on the oficial WP Plugins catalog. You can still get in touch with us if you have doubts at contact@microcodes.me.
- * Version: 1.0.9
+ * Version: 1.0.12
  * Requires at least: 7.0
  * Requires PHP: 7.4
  * Author: MicroCodes.Me
@@ -233,6 +233,7 @@ function mc_blocks_render_settings_page() {
 			<?php settings_fields( 'mc_blocks_settings' ); ?>
 			<div class="module-panel">
 				<h2><?php echo esc_html__( 'Page transition', 'mc-blocks' ); ?></h2>
+				<p class="module-description"><?php echo esc_html__( 'When Fade is enabled, the plugin prints a hidden full-screen overlay on the frontend, listens for beforeunload to show it with a 500ms fade-in up to 95% opacity, and listens for the next page ready state to hide the initial overlay with a 500ms fade-out from 95% opacity. If no loading icon src is set, no image is displayed. If no color is set, the overlay uses white.', 'mc-blocks' ); ?></p>
 				<label for="mc_blocks_page_transition"><?php echo esc_html__( 'Transition', 'mc-blocks' ); ?></label>
 				<select id="mc_blocks_page_transition" name="mc_blocks_page_transition">
 					<option value="" <?php selected( $page_transition, '' ); ?>><?php echo esc_html__( 'None', 'mc-blocks' ); ?></option>
@@ -245,6 +246,13 @@ function mc_blocks_render_settings_page() {
 			</div>
 			<?php submit_button(); ?>
 		</form>
+		<div class="plugin-info">
+			<p><?php echo esc_html__( 'This is an ad-hoc plugin developed for projects in charge of MicroCodes.me. It is not published on the oficial WP Plugins catalog. You can get the latest version in the following repo https://github.com/miguelfpe/tools/tree/main/wordpress/plugins/mc-blocks', 'mc-blocks' ); ?></p>
+			<p><?php echo esc_html__( 'And get in touch with us if you need assistance at contact@microcodes.me.', 'mc-blocks' ); ?></p>
+			<p><?php echo esc_html__( 'Main developer: Miguel Perez E', 'mc-blocks' ); ?></p>
+			<p><?php echo esc_html__( 'https://microcodes.me', 'mc-blocks' ); ?></p>
+			<p><?php echo esc_html__( '2026', 'mc-blocks' ); ?></p>
+		</div>
 	</div>
 	<?php
 }

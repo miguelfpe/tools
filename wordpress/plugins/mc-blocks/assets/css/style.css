@@ -15,6 +15,7 @@
 	opacity: 0;
 	pointer-events: none;
 	position: fixed;
+	touch-action: none;
 	transition: opacity 500ms ease;
 	z-index: 2147483647;
 }
@@ -24,7 +25,8 @@
 }
 
 .mc-blocks-page-transition-overlay.is-visible {
-	opacity: 0.9;
+	opacity: 0.95;
+	pointer-events: auto;
 }
 
 .mc-blocks-page-transition-overlay.is-hidden {

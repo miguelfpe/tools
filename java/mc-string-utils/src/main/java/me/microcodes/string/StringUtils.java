@@ -1,5 +1,7 @@
 package me.microcodes.string;
 
+import java.text.Normalizer;
+
 public class StringUtils {
 	
 	public static String sanitizeHTML(String input) {
@@ -59,5 +61,16 @@ public class StringUtils {
 		
 		return prefix.toUpperCase() + sufix;
 	}
+    
+    /**
+     * Limpia puros caracteres diacritos, es decir
+     * acentos, dieresis, etc. Reemplaza por su 
+     * caracter mas cercano en ingles. Todo lo demas
+     * lo deja igual.
+     */
+    public static String removeDiacritics(String text) {
+        return Normalizer.normalize(text, Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "");
+    }
     
 }
