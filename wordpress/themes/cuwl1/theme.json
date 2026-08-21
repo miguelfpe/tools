@@ -1,0 +1,318 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"color": {
+			"defaultPalette": false,
+			"palette": [
+				{
+					"color": "#ffeed9",
+					"name": "Canvas",
+					"slug": "canvas"
+				},
+				{
+					"color": "#ffffff",
+					"name": "White",
+					"slug": "white"
+				},
+				{
+					"color": "#ffffff5c",
+					"name": "White Veil",
+					"slug": "white-veil"
+				},
+				{
+					"color": "#2d2327",
+					"name": "Ink",
+					"slug": "ink"
+				},
+				{
+					"color": "#25474F",
+					"name": "Deep Teal",
+					"slug": "deep-teal"
+				},
+				{
+					"color": "#00c6df",
+					"name": "Top Bar",
+					"slug": "top-bar"
+				},
+				{
+					"color": "#9f5f72",
+					"name": "Rose",
+					"slug": "rose"
+				},
+				{
+					"color": "#f1d9df",
+					"name": "Soft Rose",
+					"slug": "soft-rose"
+				},
+				{
+					"color": "#6396b2",
+					"name": "Forgive Blue Dark",
+					"slug": "forgive-blue-dark"
+				},
+				{
+					"color": "#6f6a99",
+					"name": "Remember Purple Dark",
+					"slug": "remember-purple-dark"
+				},
+				{
+					"color": "#2f4e82",
+					"name": "Aspire Blue Dark",
+					"slug": "aspire-blue-dark"
+				},
+				{
+					"color": "#822532",
+					"name": "Merry Red Dark",
+					"slug": "merry-red-dark"
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "960px",
+			"wideSize": "1200px"
+		},
+		"spacing": {
+			"blockGap": true,
+			"padding": true,
+			"units": [
+				"px",
+				"rem",
+				"em",
+				"vw",
+				"vh",
+				"%"
+			]
+		},
+		"typography": {
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"fontFamily": "Barlow, sans-serif",
+					"name": "Barlow",
+					"slug": "barlow",
+					"fontFace": [
+						{
+							"fontFamily": "Barlow",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"src": [ "file:./assets/fonts/barlow/barlow_normal_400.ttf" ]
+						},
+						{
+							"fontFamily": "Barlow",
+							"fontStyle": "normal",
+							"fontWeight": "600",
+							"src": [ "file:./assets/fonts/barlow/barlow_normal_600.ttf" ]
+						},
+						{
+							"fontFamily": "Barlow",
+							"fontStyle": "normal",
+							"fontWeight": "700",
+							"src": [ "file:./assets/fonts/barlow/barlow_normal_700.ttf" ]
+						},
+						{
+							"fontFamily": "Barlow",
+							"fontStyle": "italic",
+							"fontWeight": "400",
+							"src": [ "file:./assets/fonts/barlow/barlow_italic_400.ttf" ]
+						},
+						{
+							"fontFamily": "Barlow",
+							"fontStyle": "italic",
+							"fontWeight": "600",
+							"src": [ "file:./assets/fonts/barlow/barlow_italic_600.ttf" ]
+						},
+						{
+							"fontFamily": "Barlow",
+							"fontStyle": "italic",
+							"fontWeight": "700",
+							"src": [ "file:./assets/fonts/barlow/barlow_italic_700.ttf" ]
+						}
+					]
+				},
+				{
+					"fontFamily": "Handyman, cursive",
+					"name": "Handyman",
+					"slug": "handyman",
+					"fontFace": [
+						{
+							"fontFamily": "Handyman",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"src": [ "file:./assets/fonts/handyman/Handyman-Regular.woff2" ]
+						}
+					]
+				},
+				{
+					"fontFamily": "'Noto Serif', serif",
+					"name": "Noto Serif",
+					"slug": "noto-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Noto Serif",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"src": [ "file:./assets/fonts/noto-serif/NotoSerif-VariableFont_wdth,wght.ttf" ]
+						},
+						{
+							"fontFamily": "Noto Serif",
+							"fontStyle": "italic",
+							"fontWeight": "100 900",
+							"src": [ "file:./assets/fonts/noto-serif/NotoSerif-Italic-VariableFont_wdth,wght.ttf" ]
+						}
+					]
+				},
+				{
+					"fontFamily": "'Twemoji Mozilla', sans-serif",
+					"name": "Twemoji Mozilla",
+					"slug": "twemoji-mozilla",
+					"fontFace": [
+						{
+							"fontFamily": "Twemoji Mozilla",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"src": [ "file:./assets/fonts/twemoji-mozilla/Twemoji.Mozilla.ttf" ]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{
+					"fluid": false,
+					"name": "Small",
+					"size": "0.875rem",
+					"slug": "small"
+				},
+				{
+					"fluid": false,
+					"name": "Medium",
+					"size": "1.125rem",
+					"slug": "medium"
+				},
+				{
+					"fluid": {
+						"min": "1.5rem",
+						"max": "2rem"
+					},
+					"name": "Large",
+					"size": "2rem",
+					"slug": "large"
+				},
+				{
+					"fluid": {
+						"min": "2.25rem",
+						"max": "4rem"
+					},
+					"name": "Display",
+					"size": "4rem",
+					"slug": "display"
+				}
+			]
+		},
+		"useRootPaddingAwareAlignments": true
+	},
+	"styles": {
+		"blocks": {
+			"core/read-more": {
+				"border": {
+					"color": "#b8b8b8",
+					"style": "solid",
+					"width": "1px"
+				},
+				"spacing": {
+					"padding": {
+						"bottom": "5px",
+						"left": "5px",
+						"right": "5px",
+						"top": "5px"
+					}
+				},
+				"typography": {
+					"fontWeight": "700"
+				}
+			}
+		},
+		"color": {
+			"background": "var:preset|color|canvas",
+			"text": "var:preset|color|ink"
+		},
+		"elements": {
+			"button": {
+				"border": {
+					"radius": "999px"
+				},
+				"color": {
+					"background": "var:preset|color|rose",
+					"text": "var:preset|color|white"
+				},
+				"spacing": {
+					"padding": {
+						"bottom": "0.5em",
+						"left": "1em",
+						"right": "1em",
+						"top": "0.5em"
+					}
+				},
+				"typography": {
+					"fontSize": "var:preset|font-size|medium",
+					"fontWeight": "400"
+				}
+			},
+			"heading": {
+				"color": {
+					"text": "var:preset|color|deep-teal"
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|handyman",
+					"fontWeight": "400",
+					"lineHeight": "1.15"
+				}
+			},
+			"h1": {
+				"color": {
+					"text": "#0f455b"
+				},
+				"typography": {
+					"textAlign": "center"
+				}
+			},
+			"h2": {
+				"color": {
+					"text": "#e35257"
+				},
+				"typography": {
+					"textAlign": "center"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var:preset|color|deep-teal"
+				}
+			}
+		},
+		"spacing": {
+			"blockGap": "1.5rem",
+			"padding": {
+				"left": "clamp(1rem, 4vw, 2rem)",
+				"right": "clamp(1rem, 4vw, 2rem)"
+			}
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|barlow",
+			"fontSize": "var:preset|font-size|medium",
+			"lineHeight": "1.65"
+		}
+	},
+	"templateParts": [
+		{
+			"area": "header",
+			"name": "header",
+			"title": "Header"
+		},
+		{
+			"area": "footer",
+			"name": "footer",
+			"title": "Footer"
+		}
+	]
+}

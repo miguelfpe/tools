@@ -1,0 +1,25 @@
+/* Outlines the top bar block while it is being edited. */
+.wp-block-cuwl1-top-bar.cuwl1-top-bar {
+	border: 1px dashed #8c8f94;
+	margin-top: 26px;
+}
+
+/* Positions the editor-only label above custom block previews. */
+.cuwl1-block-editor-label {
+	color: #50575e;
+	font-size: 12px;
+	font-weight: 600;
+	left: 0;
+	line-height: 1;
+	position: absolute;
+	text-transform: uppercase;
+	top: -20px;
+	z-index: 2;
+}
+
+/* Aligns nested blocks vertically inside the editor top bar preview. */
+.cuwl1-top-bar-content .block-editor-inner-blocks {
+	align-content: center;
+	display: grid;
+	min-height: 35px;
+}

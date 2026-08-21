@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cuwl1/remember-bg",
+	"version": "1.0.0",
+	"title": "CUWL Remember BG",
+	"category": "design",
+	"icon": "format-image",
+	"description": "Displays the global CUWL decorative background on the live page.",
+	"textdomain": "cuwl1",
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "cuwl1-remember-bg-editor",
+	"editorStyle": "cuwl1-remember-bg-editor-style"
+}
