@@ -6,6 +6,18 @@
 	display: block;
 }
 
+.wp-block-mc-blocks-binded-content.has-text-align-left {
+	text-align: left;
+}
+
+.wp-block-mc-blocks-binded-content.has-text-align-center {
+	text-align: center;
+}
+
+.wp-block-mc-blocks-binded-content.has-text-align-right {
+	text-align: right;
+}
+
 .mc-blocks-page-transition-overlay {
 	align-items: center;
 	background: var(--mc-blocks-transition-color, #fff);

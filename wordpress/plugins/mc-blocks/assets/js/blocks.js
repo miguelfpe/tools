@@ -170,6 +170,125 @@
 		save: () => null,
 	} );
 
+	registerBlockType( 'mc-blocks/binded-content', {
+		apiVersion: 2,
+		title: __( 'Binded content', 'mc-blocks' ),
+		description: __(
+			'Displays a value from the current post meta.',
+			'mc-blocks'
+		),
+		category: 'design',
+		icon: 'admin-links',
+		attributes: {
+			postMetaId: {
+				type: 'string',
+				default: '',
+			},
+		},
+		supports: {
+			html: false,
+			typography: {
+				textAlign: true,
+			},
+		},
+		edit: ( { attributes, setAttributes } ) => {
+			const blockProps = useBlockProps( {
+				className: 'mc-blocks-binded-content',
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el(
+					InspectorControls,
+					null,
+					el(
+						PanelBody,
+						{
+							title: __( 'Binded content', 'mc-blocks' ),
+							initialOpen: true,
+						},
+						el( TextControl, {
+							label: __( 'Post meta id', 'mc-blocks' ),
+							value: attributes.postMetaId,
+							onChange: ( value ) =>
+								setAttributes( {
+									postMetaId: value,
+								} ),
+						} )
+					)
+				),
+				el(
+					'div',
+					{ className: 'mc-blocks-editor-label' },
+					__( 'Binded content', 'mc-blocks' )
+				),
+				el(
+					'div',
+					{ className: 'mc-blocks-binded-content-preview' },
+					attributes.postMetaId
+				)
+			);
+		},
+		save: () => null,
+	} );
+
+	registerBlockType( 'mc-blocks/binded-link', {
+		apiVersion: 2,
+		title: __( 'Binded Link', 'mc-blocks' ),
+		description: __(
+			'Links nested blocks using a URL from the current post meta.',
+			'mc-blocks'
+		),
+		category: 'design',
+		icon: 'admin-links',
+		attributes: {
+			postMetaId: {
+				type: 'string',
+				default: '',
+			},
+		},
+		supports: {
+			html: false,
+		},
+		edit: ( { attributes, setAttributes } ) => {
+			const blockProps = useBlockProps( {
+				className: 'mc-blocks-binded-link',
+			} );
+
+			return el(
+				'div',
+				blockProps,
+				el(
+					InspectorControls,
+					null,
+					el(
+						PanelBody,
+						{
+							title: __( 'Binded Link', 'mc-blocks' ),
+							initialOpen: true,
+						},
+						el( TextControl, {
+							label: __( 'Post meta id', 'mc-blocks' ),
+							value: attributes.postMetaId,
+							onChange: ( value ) =>
+								setAttributes( {
+									postMetaId: value,
+								} ),
+						} )
+					)
+				),
+				el(
+					'div',
+					{ className: 'mc-blocks-editor-label' },
+					__( 'Binded Link', 'mc-blocks' )
+				),
+				el( InnerBlocks )
+			);
+		},
+		save: () => el( InnerBlocks.Content ),
+	} );
+
 	registerBlockType( 'mc-blocks/absolute-container', {
 		apiVersion: 2,
 		title: __( 'Absolute position block', 'mc-blocks' ),

@@ -3,7 +3,7 @@
  * Plugin Name: MicroCodesMe Blocks
  * Plugin URI: https://microcodes.me/
  * Description: This is an ad-hoc plugin developed for projects in charge of MicroCodes.me. It is not published on the oficial WP Plugins catalog. You can still get in touch with us if you have doubts at contact@microcodes.me.
- * Version: 1.0.12
+ * Version: 1.0.17
  * Requires at least: 7.0
  * Requires PHP: 7.4
  * Author: MicroCodes.Me
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Registers the editor script and styles used by the custom blocks.
  */
 function mc_blocks_register_assets() {
-	$asset_version = '0.1.0';
+	$asset_version = '1.0.17';
 
 	wp_register_script(
 		'mc-blocks-editor',
@@ -101,6 +101,56 @@ function mc_blocks_render_post_excerpt_block( $block_content, $block ) {
 }
 add_filter( 'render_block', 'mc_blocks_render_post_excerpt_block', 10, 2 );
 
+function mc_blocks_render_binded_content_block( $block_content, $block ) {
+	if ( ! isset( $block['blockName'] ) || 'mc-blocks/binded-content' !== $block['blockName'] ) {
+		return $block_content;
+	}
+
+	$post_meta_id = isset( $block['attrs']['postMetaId'] ) ? $block['attrs']['postMetaId'] : '';
+
+	if ( ! is_string( $post_meta_id ) || '' === $post_meta_id ) {
+		return '<div class="wp-block-mc-blocks-binded-content"></div>';
+	}
+
+	$post_id = get_the_ID();
+
+	if ( ! $post_id ) {
+		return '<div class="wp-block-mc-blocks-binded-content"></div>';
+	}
+
+	$post_meta_value = get_post_meta( $post_id, $post_meta_id, true );
+	$text_alignment = isset( $block['attrs']['style']['typography']['textAlign'] ) ? $block['attrs']['style']['typography']['textAlign'] : '';
+	$wrapper_class = 'wp-block-mc-blocks-binded-content';
+
+	if ( in_array( $text_alignment, array( 'left', 'center', 'right' ), true ) ) {
+		$wrapper_class .= ' has-text-align-' . $text_alignment;
+	}
+
+	return '<div class="' . esc_attr( $wrapper_class ) . '">' . esc_html( $post_meta_value ) . '</div>';
+}
+add_filter( 'render_block', 'mc_blocks_render_binded_content_block', 10, 2 );
+
+function mc_blocks_render_binded_link_block( $block_content, $block ) {
+	if ( ! isset( $block['blockName'] ) || 'mc-blocks/binded-link' !== $block['blockName'] ) {
+		return $block_content;
+	}
+
+	$post_meta_id = isset( $block['attrs']['postMetaId'] ) ? $block['attrs']['postMetaId'] : '';
+	$url = '';
+
+	if ( is_string( $post_meta_id ) && '' !== $post_meta_id ) {
+		$post_id = get_the_ID();
+
+		if ( $post_id ) {
+			$post_meta_value = get_post_meta( $post_id, $post_meta_id, true );
+			$url = is_string( $post_meta_value ) ? $post_meta_value : '';
+		}
+	}
+
+	return '<div class="wp-block-mc-blocks-binded-link"><a href="' . esc_attr( $url ) . '">' . $block_content . '</a></div>';
+}
+add_filter( 'render_block', 'mc_blocks_render_binded_link_block', 10, 2 );
+
 /**
  * Keeps the excerpt block available when a theme uses an explicit block allowlist.
  *
@@ -110,6 +160,14 @@ add_filter( 'render_block', 'mc_blocks_render_post_excerpt_block', 10, 2 );
 function mc_blocks_allow_post_excerpt_block( $allowed_block_types ) {
 	if ( is_array( $allowed_block_types ) && ! in_array( 'mc-blocks/post-excerpt', $allowed_block_types, true ) ) {
 		$allowed_block_types[] = 'mc-blocks/post-excerpt';
+	}
+
+	if ( is_array( $allowed_block_types ) && ! in_array( 'mc-blocks/binded-content', $allowed_block_types, true ) ) {
+		$allowed_block_types[] = 'mc-blocks/binded-content';
+	}
+
+	if ( is_array( $allowed_block_types ) && ! in_array( 'mc-blocks/binded-link', $allowed_block_types, true ) ) {
+		$allowed_block_types[] = 'mc-blocks/binded-link';
 	}
 
 	return $allowed_block_types;
@@ -155,6 +213,14 @@ function mc_blocks_sanitize_page_transition( $value ) {
 	return '';
 }
 
+function mc_blocks_sanitize_force_excerpt_for_pages( $value ) {
+	if ( 'true' === $value ) {
+		return 'true';
+	}
+
+	return 'false';
+}
+
 function mc_blocks_sanitize_color( $value ) {
 	$color = sanitize_hex_color( $value );
 
@@ -195,8 +261,29 @@ function mc_blocks_register_settings() {
 			'default'           => '',
 		)
 	);
+
+	register_setting(
+		'mc_blocks_settings',
+		'mc_blocks_force_excerpt_for_pages',
+		array(
+			'type'              => 'string',
+			'sanitize_callback' => 'mc_blocks_sanitize_force_excerpt_for_pages',
+			'default'           => 'false',
+		)
+	);
 }
 add_action( 'admin_init', 'mc_blocks_register_settings' );
+
+function mc_blocks_enable_page_excerpt_support() {
+	$force_excerpt_for_pages = get_option( 'mc_blocks_force_excerpt_for_pages', 'false' );
+
+	if ( 'true' !== $force_excerpt_for_pages ) {
+		return;
+	}
+
+	add_post_type_support( 'page', 'excerpt' );
+}
+add_action( 'init', 'mc_blocks_enable_page_excerpt_support' );
 
 function mc_blocks_register_settings_page() {
 	add_options_page(
@@ -226,6 +313,7 @@ function mc_blocks_render_settings_page() {
 	$page_transition = get_option( 'mc_blocks_page_transition', '' );
 	$loading_icon_src = get_option( 'mc_blocks_loading_icon_src', '' );
 	$transition_color = get_option( 'mc_blocks_transition_color', '' );
+	$force_excerpt_for_pages = get_option( 'mc_blocks_force_excerpt_for_pages', 'false' );
 	?>
 	<div class="wrap">
 		<h1><?php echo esc_html__( 'MicroCodesMe Blocks', 'mc-blocks' ); ?></h1>
@@ -243,6 +331,14 @@ function mc_blocks_render_settings_page() {
 				<input id="mc_blocks_loading_icon_src" name="mc_blocks_loading_icon_src" type="text" value="<?php echo esc_attr( $loading_icon_src ); ?>">
 				<label for="mc_blocks_transition_color"><?php echo esc_html__( 'Color', 'mc-blocks' ); ?></label>
 				<input id="mc_blocks_transition_color" name="mc_blocks_transition_color" type="color" value="<?php echo esc_attr( $transition_color ? $transition_color : '#000000' ); ?>">
+			</div>
+			<div class="module-panel">
+				<h2><?php echo esc_html__( 'General configuration', 'mc-blocks' ); ?></h2>
+				<label for="mc_blocks_force_excerpt_for_pages"><?php echo esc_html__( 'Force excerpt for pages', 'mc-blocks' ); ?></label>
+				<select id="mc_blocks_force_excerpt_for_pages" name="mc_blocks_force_excerpt_for_pages">
+					<option value="true" <?php selected( $force_excerpt_for_pages, 'true' ); ?>><?php echo esc_html__( 'YES', 'mc-blocks' ); ?></option>
+					<option value="false" <?php selected( $force_excerpt_for_pages, 'false' ); ?>><?php echo esc_html__( 'NO', 'mc-blocks' ); ?></option>
+				</select>
 			</div>
 			<?php submit_button(); ?>
 		</form>
