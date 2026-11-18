@@ -706,4 +706,10 @@ public class DataMap<K, V> extends HashMap<K, V>{
 	public static interface ValueCreator<K, V>{
 		public V createValue(K key);
 	}
+	
+	public static DataMap fromMap(Map map) {
+		DataMap dmap = new DataMap();
+		dmap.copy(map);
+		return dmap;
+	}
 }
